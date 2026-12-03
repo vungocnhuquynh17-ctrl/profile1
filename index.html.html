@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ Cá Nhí | Nhà phát triển sáng tạo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-3: #e879f9;
+        }
+
+        * {
+            lề: 0;
+            padding: 0;
+            box-sizing: border-box;
+            họ phông chữ: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            màu: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            căn giữa nội dung: trung tâm;
+            căn chỉnh các mục: ở giữa;
+            overflow-x: hidden;
+            vị trí: tương đối;
+            padding: 2rem 1rem;
+        }
+
+        /* Hình nền chuyển sắc dạng lưới động */
+        .bg-blobs {
+            vị trí: cố định;
+            top: 0;
+            trái: 0;
+            chiều rộng: 100%;
+            chiều cao: 100%;
+            z-index: -1;
+            tràn: ẩn;
+            pointer-events: none;
+        }
+
+        .blob {
+            vị trí: tuyệt đối;
+            bán kính viền: 50%;
+            filter: blur(90px);
+            Độ mờ: 0.45;
+            hoạt ảnh: floatBlob 18 giây vô hạn, hiệu ứng chuyển động mượt mà vào/ra;
+        }
+
+        .blob-1 {
+            Chiều rộng: 450px;
+            chiều cao: 450px;
+            background: radial-gradient(circle, var(--accent-1), transparent 70%);
+            top: -10%;
+            trái: -5%;
+        }
+
+        .blob-2 {
+            Chiều rộng: 500px;
+            chiều cao: 500px;
+            background: radial-gradient(circle, var(--accent-2), transparent 70%);
+            dưới cùng: -15%;
+            phải: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            Chiều rộng: 350px;
+            chiều cao: 350px;
+            background: radial-gradient(circle, var(--accent-3), transparent 70%);
+            trên cùng: 40%;
+            trái: 45%;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -60px) scale(1.1); }
+            100% { transform: translate(-30px, 40px) scale(0.95); }
+        }
+
+        /* Lớp phủ lưới tinh tế */
+        .grid-overlay {
+            vị trí: cố định;
+            inset: 0;
+            hình nền:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        }
+
+        /* Thẻ kính chính */
+        .profile-container {
+            chiều rộng: 100%;
+            max-width: 880px;
+            background: var(--card-bg);
+            bộ lọc nền: làm mờ (24px);
+            -webkit-backdrop-filter: blur(24px);
+            viền: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            vị trí: tương đối;
+            tràn: ẩn;
+            hoạt ảnh: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            Hiệu ứng chuyển tiếp: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hiệu ứng viền lấp lánh */
+        .profile-container::before {
+            nội dung: "";
+            vị trí: tuyệt đối;
+            top: 0;
+            trái: -100%;
+            Chiều rộng: 50%;
+            chiều cao: 100%;
+            background: linear-gradient(
+                90 độ,
+                trong suốt,
+                rgba(255, 255, 255, 0.05),
+                trong suốt
+            );
+            transform: skewX(-25deg);
+            Hoạt ảnh: hiệu ứng lấp lánh vô tận 8 giây;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0%, 60% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        @keyframes cardEntrance {
+            từ {
+                Độ mờ: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+            tới {
+                Độ mờ: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Phần tiêu đề */
+        .profile-header {
+            display: flex;
+            căn chỉnh các mục: ở giữa;
+            khoảng cách: 2.2rem;
+            lề dưới: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar-wrapper {
+            vị trí: tương đối;
+            Chiều rộng: 130px;
+            chiều cao: 130px;
+            flex-shrink: 0;
+        }
+
+        .avatar-ring {
+            vị trí: tuyệt đối;
+            inset: -4px;
+            bán kính viền: 50%;
+            background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+            hoạt ảnh: spinRing 6s tuyến tính vô hạn;
+            z-index: 0;
+        }
+
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        .avatar {
+            vị trí: tương đối;
+            chiều rộng: 100%;
+            chiều cao: 100%;
+            bán kính viền: 50%;
+            object-fit: cover;
+            đường viền: var rắn 4px (--bg-dark);
+            z-index: 1;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            display: flex;
+            căn chỉnh các mục: ở giữa;
+            căn giữa nội dung: trung tâm;
+            font-size: 3rem;
+            font-weight: 800;
+            màu: var(--text-primary);
+            chuyển đổi: biến đổi 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .avatar-wrapper:hover .avatar {
+            transform: scale(1.05);
+        }
+
+        .status-badge {
+            vị trí: tuyệt đối;
+            đáy: 6px;
+            bên phải: 6px;
+            chiều rộng: 22px;
+            chiều cao: 22px;
+            background: #10b981;
+            đường viền: var rắn 4px (--bg-dark);
+            bán kính viền: 50%;
+            z-index: 2;
+        }
+
+        .status-badge::after {
+            nội dung: "";
+            vị trí: tuyệt đối;
+            inset: -4px;
+            bán kính viền: 50%;
+            viền: 2px solid #10b981;
+            hoạt ảnh: pulseStatus 2s vô hạn;
+        }
+
+        @keyframes pulseStatus {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            căn chỉnh các mục: ở giữa;
+            khoảng cách: 6px;
+            khoảng đệm: 6px 14px;
+            background: rgba(56, 189, 248, 0.1);
+            viền: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            màu: var(--accent-1);
+            lề dưới: 0.75rem;
+            khoảng cách chữ: 0.5px;
+        }
+
+        .name-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            khoảng cách chữ: -0.03em;
+            line-height: 1.15;
+            lề dưới: 0.4rem;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: văn bản;
+            -webkit-text-fill-color: trong suốt;
+        }
+
+        .role-subtitle {
+            font-size: 1.1rem;
+            font-weight: 500;
+            nền: tuyến tính-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: văn bản;
+            -webkit-text-fill-color: trong suốt;
+            lề dưới: 0.9rem;
+        }
+
+        .bio-text {
+            màu: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            max-width: 560px;
+        }
+
+        /* Hàng thống kê */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            khoảng cách: 1rem;
+            lề dưới: 2.5rem;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            viền: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.25rem;
+            căn giữa văn bản;
+            chuyển đổi: tất cả 0,35s cubic-bezier(0,16, 1, 0,3, 1);
+            vị trí: tương đối;
+            tràn: ẩn;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            màu viền: rgba(129, 140, 248, 0.4);
+            box-shadow: 0 12px 24px -10px rgba(56, 189, 248, 0.25);
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            màu: var(--text-primary);
+            lề dưới: 0.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            màu: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Lưới nội dung Bento */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            khoảng cách: 1.5rem;
+            lề dưới: 2.5rem;
+        }
+
+        .bento-card {
+            background: rgba(255, 255, 255, 0.02);
+            viền: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.6rem;
+            chuyển đổi: tất cả đều có độ mượt 0,3 giây;
+        }
+
+        .bento-card:hover {
+            màu viền: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .section-heading {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            khoảng cách chữ: 1.2px;
+            màu: var(--text-secondary);
+            lề dưới: 1.25rem;
+            display: flex;
+            căn chỉnh các mục: ở giữa;
+            khoảng cách: 8px;
+        }
+
+        .section-heading i {
+            màu: var(--accent-1);
+        }
+
+        /* Thẻ kỹ năng với hiệu ứng phát sáng khi rê chuột */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            khoảng cách: 0.65rem;
+        }
+
+        .skill-chip {
+            khoảng đệm: 8px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            viền: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.86rem;
+            font-weight: 500;
+            màu: var(--text-primary);
+            display: inline-flex;
+            căn chỉnh các mục: ở giữa;
+            khoảng cách: 8px;
+            con trỏ: mặc định;
+            chuyển đổi: tất cả 0,3s cubic-bezier(0,34, 1,56, 0,64, 1);
+        }
+
+        .skill-chip:hover {
+            transform: translateY(-3px) scale(1.04);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+            border-color: var(--accent-1);
+            box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Danh sách các dự án nổi bật */
+        .project-item {
+            display: flex;
+            căn chỉnh nội dung: khoảng cách giữa;
+            căn chỉnh các mục: ở giữa;
+            padding: 0.95rem 1.1rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            viền: 1px đặc trong suốt;
+            lề dưới: 0.75rem;
+            text-decoration: none;
+            màu: kế thừa;
+            chuyển đổi: tất cả đều có độ mượt 0,3 giây;
+        }
+
+        .project-item:last-child {
+            lề dưới: 0;
+        }
+
+        .project-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            màu viền: rgba(129, 140, 248, 0.3);
+            transform: translateX(6px);
+        }
+
+        .project-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            lề dưới: 0.2rem;
+            màu: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 0.8rem;
+            màu: var(--text-secondary);
+        }
+
+        .project-arrow {
+            Chiều rộng: 32px;
+            chiều cao: 32px;
+            bán kính viền: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            căn chỉnh các mục: ở giữa;
+            căn giữa nội dung: trung tâm;
+            font-size: 0.8rem;
+            màu: var(--accent-1);
+            Hiệu ứng chuyển tiếp: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .project-item:hover .project-arrow {
+            transform: rotate(-45deg);
+            background: var(--accent-1);
+            màu: var(--bg-dark);
+        }
+
+        /* Chân trang & Nút chia sẻ mạng xã hội */
+        .profile-footer {
+            display: flex;
+            căn chỉnh nội dung: khoảng cách giữa;
+            căn chỉnh các mục: ở giữa;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--card-border);
+            flex-wrap: wrap;
+            khoảng cách: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            khoảng cách: 0.8rem;
+        }
+
+        .social-btn {
+            chiều rộng: 44px;
+            chiều cao: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            viền: 1px solid var(--card-border);
+            màu: var(--text-secondary);
+            display: flex;
+            căn chỉnh các mục: ở giữa;
+            căn giữa nội dung: trung tâm;
+            font-size: 1.15rem;
+            text-decoration: none;
+            chuyển đổi: tất cả 0,35s cubic-bezier(0,34, 1,56, 0,64, 1);
+        }
+
+        .social-btn:hover {
+            màu: #fff;
+            transform: translateY(-5px) rotate(6deg);
+            border-color: var(--accent-2);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+            box-shadow: 0 10px 20px -5px rgba(129, 140, 248, 0.4);
+        }
+
+        .cta-btn {
+            vị trí: tương đối;
+            padding: 0.85rem 1.8rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            màu: #090d16;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            display: inline-flex;
+            căn chỉnh các mục: ở giữa;
+            khoảng cách: 10px;
+            tràn: ẩn;
+            chuyển đổi: tất cả đều có độ mượt 0,3 giây;
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.45);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(129, 140, 248, 0.6);
+            bộ lọc: độ sáng (1.08);
+        }
+
+        .cta-btn i {
+            chuyển đổi: biến đổi 0.3 giây, độ mượt;
+        }
+
+        .cta-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Đáp ứng */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 2rem 1.4rem;
+            }
+            .profile-header {
+                flex-direction: column;
+                căn giữa văn bản;
+                khoảng cách: 1.5rem;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                khoảng cách: 0.6rem;
+            }
+            .stat-number {
+                font-size: 1.35rem;
+            }
+            .profile-footer {
+                flex-direction: column;
+                căn giữa nội dung: trung tâm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Các yếu tố nền -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Thẻ hồ sơ chính -->
+    <main class="profile-container">
+        <!-- Tiêu đề -->
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <div class="avatar-ring"></div>
+                <!-- Thay thế nội dung bên trong .avatar bằng thẻ <img src="avatar.jpg" class="avatar" alt="Avatar"> nếu có ảnh thật -->
+                <div class="avatar">MN</div>
+                <span class="status-badge" title="Sẵn sàng nhận dự án"></span>
+            </div>
+
+            <div class="header-info">
+                <div class="tag-pill">
+                    <i class="fa-solid fa-sparkles"></i> Nhận việc tự do
+                </div>
+                <h1 class="name-title">Minh Nguyễn</h1>
+                <p class="role-subtitle">Lập trình viên giao diện người dùng & Thiết kế UI/UX</p>
+                <p class="bio-text">
+                    Đam mê kiến ​​tạo những trải nghiệm web mượt mà, hiện đại và giàu tính tương tác. Tập trung vào thiết kế tối giản, hiệu năng cao và từng chi tiết chuyển động tinh tế.
+                </p>
+            </div>
+        </header>
+
+        <!-- Thống kê -->
+        <section class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">3+</div>
+                <div class="stat-label">Năm kinh nghiệm</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">45+</div>
+                <div class="stat-label">Dự án hoàn thành</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Khách hàng hài lòng</div>
+            </div>
+        </section>
+
+        <!-- Nội dung Bento -->
+        <section class="bento-grid">
+            <!-- Kỹ năng -->
+            <div class="bento-card">
+                <h2 class="section-heading">
+                    <i class="fa-solid fa-code"></i> Kỹ năng chuyên môn
+                </h2>
+                <div class="skills-wrap">
+                    <span class="skill-chip"><i class="fa-brands fa-html5" style="color:#e34f26"></i> HTML5</span>
+                    <span class="skill-chip"><i class="fa-brands fa-css3-alt" style="color:#1572b6"></i> CSS3 / Tailwind</span>
+                    <span class="skill-chip"><i class="fa-brands fa-js" style="color:#f7df1e"></i> JavaScript</span>
+                    <span class="skill-chip"><i class="fa-brands fa-react" style="color:#61dafb"></i> React / Next.js</span>
+                    <span class="skill-chip"><i class="fa-brands fa-figma" style="color:#f24e1e"></i> Figma UI/UX</span>
+                    <span class="skill-chip"><i class="fa-solid fa-wand-magic-sparkles" style="color:#38bdf8"></i> Thiết kế chuyển động</span>
+                    <span class="skill-chip"><i class="fa-brands fa-git-alt" style="color:#f05032"></i> Git & CI/CD</span>
+                </div>
+            </div>
+
+            <!-- Dự án -->
+            <div class="bento-card">
+                <h2 class="section-heading">
+                    <i class="fa-solid fa-layer-group"></i> Dự án nổi bật
+                </h2>
+                <a href="#" class="project-item">
+                    <div>
+                        <div class="project-title">Danh mục đầu tư của Nova Studio</div>
+                        <div class="project-desc">Cơ quan trang web sáng tạo hiệu ứng 3D</div>
+                    </div>
+                    <div class="project-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </a>
+                <a href="#" class="project-item">
+                    <div>
+                        <div class="project-title">Bảng điều khiển FinFlow</div>
+                        <div class="project-desc">Giao diện quản lý tài chính cá nhân</div>
+                    </div>
+                    <div class="project-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Chân trang -->
+        <footer class="profile-footer">
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+
+            <a href="mailto:hello@example.com" class="cta-btn">
+                Liên hệ tác <i class="fa-solid fa-paper-plane"></i>
+            </a>
+        </footer>
+    </main>
+
+</body>
+</html>
